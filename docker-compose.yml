@@ -1,0 +1,25 @@
+
+
+services:
+
+  
+
+  db:
+    image: postgres:16
+    container_name: postgres-spring-boot
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: softwaredb
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    networks:
+      - app-network
+
+volumes:
+  db-data:
+
+networks:
+  app-network:
